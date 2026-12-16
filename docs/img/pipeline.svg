@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="330" viewBox="0 0 980 330" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="980" height="330" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold">system_top: one clock (156.25 MHz), 64-bit AXI-Stream between blocks</text>
+
+  <!-- main path -->
+  <g stroke="#1f5fbf" stroke-width="1.5" fill="#eef4fc">
+    <rect x="70" y="60" width="122" height="62" rx="6"/>
+    <rect x="218" y="60" width="122" height="62" rx="6"/>
+    <rect x="366" y="60" width="122" height="62" rx="6"/>
+    <rect x="514" y="60" width="122" height="62" rx="6"/>
+    <rect x="662" y="60" width="132" height="62" rx="6"/>
+    <rect x="820" y="60" width="122" height="62" rx="6"/>
+  </g>
+  <g font-family="Menlo, monospace" font-size="11.5" text-anchor="middle">
+    <text x="131" y="84">eth_ip_udp_rx</text>
+    <text x="279" y="84">moldudp64_</text><text x="279" y="98">deframer</text>
+    <text x="427" y="84">itch_parser</text>
+    <text x="575" y="84">symbol_filter</text><text x="575" y="98">/ symbol_lookup</text>
+    <text x="728" y="84">order_book_tob</text>
+    <text x="881" y="84">bbo_udp_tx</text>
+  </g>
+  <g font-size="10.5" fill="#555" text-anchor="middle">
+    <text x="131" y="102">MAC, IPv4, UDP</text><text x="131" y="115">checks, drops</text>
+    <text x="279" y="115">sequence, gaps</text>
+    <text x="427" y="102">9 message types</text><text x="427" y="115">to fixed fields</text>
+    <text x="575" y="115">watchlist</text>
+    <text x="728" y="102">order_table +</text><text x="728" y="115">price_levels</text>
+    <text x="881" y="102">BBO in a</text><text x="881" y="115">66-byte frame</text>
+  </g>
+
+  <!-- arrows on the main path -->
+  <g stroke="#333" stroke-width="1.4" marker-end="url(#a)">
+    <line x1="20" y1="91" x2="68" y2="91"/>
+    <line x1="192" y1="91" x2="216" y2="91"/>
+    <line x1="340" y1="91" x2="364" y2="91"/>
+    <line x1="488" y1="91" x2="512" y2="91"/>
+    <line x1="636" y1="91" x2="660" y2="91"/>
+    <line x1="794" y1="91" x2="818" y2="91"/>
+    <line x1="942" y1="91" x2="972" y2="91"/>
+  </g>
+  <text x="20" y="140" font-size="11" fill="#333">Ethernet frames in</text>
+  <text x="960" y="140" font-size="11" fill="#333" text-anchor="end">BBO frames out</text>
+  <text x="575" y="138" font-size="10.5" fill="#555" text-anchor="middle">fit: filter, 4 stocks; full: lookup, 9,216</text>
+
+  <!-- side blocks -->
+  <g stroke="#7a7a7a" stroke-width="1.3" fill="#f5f5f5">
+    <rect x="190" y="200" width="180" height="56" rx="6"/>
+    <rect x="490" y="200" width="170" height="56" rx="6"/>
+    <rect x="720" y="200" width="160" height="56" rx="6"/>
+  </g>
+  <g font-family="Menlo, monospace" font-size="11.5" text-anchor="middle">
+    <text x="280" y="222">deframer_tap +</text><text x="280" y="237">day_clear</text>
+    <text x="575" y="222">symbol_directory</text>
+    <text x="800" y="222">cfg_regs</text>
+  </g>
+  <g font-size="10.5" fill="#555" text-anchor="middle">
+    <text x="280" y="250">System Event O: clear the book</text>
+    <text x="575" y="238">stock directory (R) messages</text><text x="575" y="250">fill the watchlist</text>
+    <text x="800" y="238">register bus: addresses,</text><text x="800" y="250">watchlist, prices, 29 counters</text>
+  </g>
+  <g stroke="#7a7a7a" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#a)">
+    <path d="M279,122 L279,198"/>
+    <path d="M330,198 L690,172 L720,124"/>
+    <path d="M370,228 L488,228"/>
+    <path d="M575,198 L575,148"/>
+    <path d="M790,198 L745,124"/>
+    <path d="M820,198 L870,124"/>
+  </g>
+  <text x="20" y="300" font-size="11" fill="#555">Solid: the data path, one message at a time through the book. Dashed: control (day clear, watchlist updates, configuration and counters).</text>
+  <text x="20" y="318" font-size="11" fill="#555">Both profiles are the same RTL; the FULL parameter picks symbol_filter or symbol_lookup and the table sizes.</text>
+</svg>

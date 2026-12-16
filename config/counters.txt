@@ -1,0 +1,35 @@
+# Counter map of cfg_regs (docs/design_frontend.md, section 7.3).
+# Counter k is read at word address 0x400 + k. This file is the single source: system_top
+# wires cfg_regs.counters[k] in this order, and the monitor and the README table read it.
+# Do not renumber; add new counters at the end.
+#
+# index  word    block              counter
+0        0x400   eth_ip_udp_rx      mac_drop_count
+1        0x401   eth_ip_udp_rx      type_drop_count
+2        0x402   eth_ip_udp_rx      ip_drop_count
+3        0x403   eth_ip_udp_rx      len_drop_count
+4        0x404   eth_ip_udp_rx      frag_drop_count
+5        0x405   eth_ip_udp_rx      proto_drop_count
+6        0x406   eth_ip_udp_rx      csum_drop_count
+7        0x407   eth_ip_udp_rx      port_drop_count
+8        0x408   eth_ip_udp_rx      trunc_count
+9        0x409   eth_ip_udp_rx      frames_ok
+10       0x40A   bbo_udp_tx         frames_sent
+11       0x40B   moldudp64_deframer gap_count
+12       0x40C   moldudp64_deframer dup_count
+13       0x40D   moldudp64_deframer err_count
+14       0x40E   moldudp64_deframer session_err_count
+15       0x40F   itch_parser        unknown_count
+16       0x410   itch_parser        len_err_count
+17       0x411   symbol_filter      filtered_count
+18       0x412   order_book_tob     miss_count
+19       0x413   order_book_tob     table_full_count
+20       0x414   order_book_tob     outside_count
+21       0x415   order_book_tob     subtick_count
+22       0x416   order_book_tob     dup_count
+23       0x417   order_book_tob     tbl_underflow_count
+24       0x418   order_book_tob     lvl_underflow_count
+25       0x419   symbol_directory   dir_full_count
+26       0x41A   symbol_directory   dir_dup_count
+27       0x41B   symbol_directory   dir_missing_count
+28       0x41C   day_clear          clear_count

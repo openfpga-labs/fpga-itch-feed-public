@@ -1,0 +1,26 @@
+# SymbiYosys tasks for itch_parser. Run through the top-level Makefile:
+#   make formal
+# The Verilog in build/ is produced from the SystemVerilog sources by sv2v.
+[tasks]
+bmc
+prove
+cover
+
+[options]
+bmc: mode bmc
+bmc: depth 20
+prove: mode prove
+cover: mode cover
+cover: depth 12
+
+[engines]
+bmc: abc bmc3
+prove: abc pdr
+cover: smtbmc z3
+
+[script]
+read_verilog -formal -sv itch_parser_formal.v
+prep -top itch_parser_formal
+
+[files]
+build/itch_parser_formal.v

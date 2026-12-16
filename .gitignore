@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Simulation outputs
+sim_build/
+sim_build_*/
+obj_dir/
+results.xml
+*.vcd
+*.fst
+*.fst.hier
+*.ghw
+waves/
+
+# Large data (only small slices are committed)
+data/*
+!data/small/
+!data/small/**
+
+# Vivado / synthesis scratch
+*.jou
+*.log
+.Xil/
+vivado*.backup.*
+build/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
