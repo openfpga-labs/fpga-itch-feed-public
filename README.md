@@ -69,19 +69,20 @@ Nanoseconds are cycles x 6.4 ns, quoted because Vivado confirmed timing at 6.4 n
 
 ### One message in the waveform
 
-![waveform of one add order through system_top](docs/img/waveform.svg)
+![waveform of one add order through system_top](docs/img/waveform.png)
 
-One add order for SPY sent into an idle pipeline (fit profile). The valid signals show it moving
-from block to block; the BBO frame starts 49 cycles after the last beat of the input frame, the
-same number as in `latency_report.md`. The figure is drawn from the simulation dump of
-`test_one_add_into_an_idle_pipeline` in `tb/test_system_top.py`, which also checks the 49 cycles:
+One add order for SPY sent into an idle pipeline (fit profile), shown in the Surfer waveform
+viewer. The valid signals show it moving from block to block; the BBO frame starts 49 cycles
+after the last beat of the input frame (the red cursor marks the first output beat), the same
+number as in `latency_report.md`. The dump comes from `test_one_add_into_an_idle_pipeline` in
+`tb/test_system_top.py`, which also checks the 49 cycles:
 
 ```bash
-make -C tb BLOCK=system_top PROFILE=fit WAVES=1 FST=-vcd COCOTB_TEST_FILTER=test_one_add_into_an_idle_pipeline
-python scripts/wave_svg.py tb/sim_build_system_top_fit_icarus/system_top.fst docs/img/waveform.svg
+make -C tb BLOCK=system_top PROFILE=fit WAVES=1 COCOTB_TEST_FILTER=test_one_add_into_an_idle_pipeline
+surfer tb/sim_build_system_top_fit_icarus/system_top.fst
 ```
 
-Without `FST=-vcd` the dump is FST, which a waveform viewer (Surfer, GTKWave) opens directly.
+The add order is at about 30.8 to 31.5 us of simulation time.
 
 ## How it is verified
 
