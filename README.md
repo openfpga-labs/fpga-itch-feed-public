@@ -74,7 +74,7 @@ Nanoseconds are cycles x 6.4 ns, quoted because Vivado confirmed timing at 6.4 n
 One add order for SPY sent into an idle pipeline (fit profile), shown in the Surfer waveform
 viewer. The valid signals show it moving from block to block; the BBO frame starts 49 cycles
 after the last beat of the input frame (the red cursor marks the first output beat), the same
-number as in `latency_report.md`. The dump comes from `test_one_add_into_an_idle_pipeline` in
+number as in [`latency_report.md`](results/latency_report.md). The dump comes from `test_one_add_into_an_idle_pipeline` in
 `tb/test_system_top.py`, which also checks the 49 cycles:
 
 ```bash
