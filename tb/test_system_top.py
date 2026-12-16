@@ -340,7 +340,7 @@ async def test_book_counters_in_map_order(dut):
 async def test_one_add_into_an_idle_pipeline(dut):
     """One add order into an empty pipeline after the reset sweep: the BBO frame is equal to the
     model, and in the fit profile its first beat comes 49 cycles after the last input beat, the
-    number in results/latency_report.md. This is also the run that docs/img/waveform.svg shows."""
+    number in results/latency_report.md. This is also the run that docs/img/waveform.png shows."""
     s = await start_ready(dut, "one_add")
     await s.send_msgs([r_msg()])
     await s.drain()                                  # reset sweep done, pipeline empty
